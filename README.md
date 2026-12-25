@@ -1,3 +1,5 @@
+![Qodora AI Environment](assets/banner.webp)
+
 # Qodora AI Environment
 
 **A complete Linux environment for building and testing AI models — everything installs with one command.**
