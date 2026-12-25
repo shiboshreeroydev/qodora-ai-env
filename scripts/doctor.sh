@@ -14,7 +14,7 @@ command -v rustc >/dev/null && ok "$(rustc --version) / $(cargo --version)" || m
 command -v git >/dev/null && ok "git $(git --version | awk '{print $3}')" || miss "git"
 command -v ffmpeg >/dev/null && ok "ffmpeg" || miss "ffmpeg"
 command -v tesseract >/dev/null && ok "tesseract OCR ($(tesseract --list-langs 2>/dev/null | grep -c . ) languages)" || miss "tesseract OCR"
-command -v ollama >/dev/null && ok "ollama" || echo "  [optional] ollama not installed (--full diye install hoy)"
+command -v ollama >/dev/null && ok "ollama" || echo "  [optional] ollama not installed (install with --full)"
 "$PY" - <<'PYEOF'
 mods = ["torch", "transformers", "datasets", "peft", "trl", "accelerate",
         "gradio", "jupyterlab", "fitz", "numpy", "sklearn"]

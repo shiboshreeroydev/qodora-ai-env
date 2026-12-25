@@ -4,7 +4,7 @@ By Shiboshree Roy - Qodora AI Environment.
 
   ai train --data train.jsonl --val val.jsonl \
       --base Qwen/Qwen3-4B-Instruct-2507 --out outputs/dark-gpt --epochs 3
-GPU thakle QLoRA 4-bit, na thakle CPU LoRA (chhoto model-e slow hobe).
+QLoRA 4-bit on GPU, CPU LoRA otherwise (slow for larger models).
 """
 import argparse
 import json

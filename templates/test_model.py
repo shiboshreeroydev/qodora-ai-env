@@ -18,7 +18,7 @@ QUESTIONS = [
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--model", required=True, help="adapter or full model folder / HF id")
-    ap.add_argument("--base", default="", help="base model (adapter hole lagbe)")
+    ap.add_argument("--base", default="", help="base model (required for adapters)")
     ap.add_argument("--name", default="Dark_GPT")
     ap.add_argument("--developer", default="Shiboshree Roy")
     a = ap.parse_args()
@@ -52,7 +52,7 @@ def main():
         print(f"\n[{'PASS' if ok else 'FAIL'}] ({cat}) {q}\n{ans[:600]}")
     print(f"\nQuality gate: {passed}/{len(QUESTIONS)} PASS")
     if passed < len(QUESTIONS):
-        print("FAIL ache - dataset/epoch baraw, abar train koro. Done bolo na.")
+        print("Some checks FAILED - add more data or epochs and retrain. Do not call it done yet.")
 
 
 if __name__ == "__main__":
