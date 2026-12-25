@@ -1,0 +1,16 @@
+# Optional full set (install.sh --full)
+vllm; sys_platform == "linux"
+llama-cpp-python
+unsloth; sys_platform == "linux"
+deepspeed; sys_platform == "linux"
+flash-attn; sys_platform == "linux"
+wandb
+tensorboard
+onnx
+onnxruntime
+diffusers
+sentence-transformers
+chromadb
+langchain
+openai
+anthropic

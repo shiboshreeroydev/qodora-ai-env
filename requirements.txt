@@ -1,0 +1,30 @@
+# Qodora AI Environment - core AI libraries (PyTorch installed separately by install.sh)
+transformers>=4.44
+datasets>=2.20
+accelerate>=0.33
+peft>=0.12
+trl>=0.10
+bitsandbytes>=0.43; sys_platform == "linux"
+sentencepiece
+tokenizers
+safetensors
+huggingface_hub
+numpy
+pandas
+scikit-learn
+matplotlib
+tqdm
+gradio
+fastapi
+uvicorn
+jupyterlab
+ipykernel
+PyMuPDF
+pypdf
+pdfminer.six
+Pillow
+opencv-python-headless
+librosa
+soundfile
+evaluate
+pytest

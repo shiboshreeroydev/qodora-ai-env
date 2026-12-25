@@ -1,0 +1,34 @@
+#!/usr/bin/env bash
+# ai - Qodora AI Environment command (by Shiboshree Roy)
+#   ai doctor | ai dataset book.pdf | ai train ... | ai test ... | ai chat ... | ai notebook | ai update
+set -euo pipefail
+AI_HOME="${AI_ENV_HOME:-$HOME/ai-env}"
+REPO_DIR="${QODORA_AI_REPO:-$HOME/qodora-ai-env}"
+[ -d "$REPO_DIR" ] || REPO_DIR="$(cd "$(dirname "$0")" && pwd)"
+PY="$AI_HOME/venv/bin/python"
+[ -x "$PY" ] || PY="python3"
+cmd="${1:-help}"; shift || true
+case "$cmd" in
+  doctor)   exec bash "$REPO_DIR/scripts/doctor.sh" "$@" ;;
+  dataset)  exec "$PY" "$REPO_DIR/tools/pdf_book_dataset.py" "$@" ;;
+  train)    exec "$PY" "$REPO_DIR/templates/train_lora.py" "$@" ;;
+  test)     exec "$PY" "$REPO_DIR/templates/test_model.py" "$@" ;;
+  chat)     exec "$PY" "$REPO_DIR/templates/chat_model.py" "$@" ;;
+  validate) exec "$PY" "$REPO_DIR/templates/make_dataset.py" "$@" ;;
+  notebook) cd "${AI_WORKSPACE:-$HOME/ai-work}" && exec "$PY" -m jupyterlab "$@" ;;
+  update)   exec bash "$REPO_DIR/scripts/update.sh" "$@" ;;
+  on)       echo "Run: source $AI_HOME/venv/bin/activate" ;;
+  help|-h|--help|*)
+    cat <<'EOF'
+Qodora AI Environment - ai command (by Shiboshree Roy)
+  ai doctor                     GPU/Python/torch/Rust/disk check
+  ai dataset book.pdf           PDF book -> train/val dataset + Colab cell
+  ai validate train.jsonl       dataset format + leakage check
+  ai train --data train.jsonl --base Qwen/Qwen3-4B-Instruct-2507 --out outputs/my-model
+  ai test --model outputs/my-model --name Dark_GPT
+  ai chat --model outputs/my-model
+  ai notebook                   JupyterLab in ~/ai-work
+  ai update                     update environment + libraries
+EOF
+    ;;
+esac
